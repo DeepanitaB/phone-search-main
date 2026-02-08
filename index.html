@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hunting Phone API</title>
+
+    <!-- DaisyUI + Tailwind -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@3.6.2/dist/full.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* Card hover effect & equal height */
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Card content alignment */
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      /* Loader size */
+      #loading-spinner span {
+        width: 3rem;
+        height: 3rem;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 flex flex-col min-h-screen">
+    <header class="text-center mt-4 mb-2">
+      <h1 class="text-5xl font-extrabold text-indigo-600">Hunting Phone</h1>
+      <p class="text-gray-600 mt-1 text-sm">Search & explore your favorite phones</p>
+    </header>
+
+    <main class="container mx-auto mt-4 px-2 flex-grow">
+      <!-- Search Area -->
+      <section class="bg-white p-4 rounded-lg shadow-md flex flex-col sm:flex-row gap-2 items-center justify-center">
+        <input
+          id="search-field"
+          type="text"
+          placeholder="Search phone..."
+          class="input input-bordered w-full max-w-xs text-sm"
+        />
+
+        <button id="search-btn" onclick="handleSearch()" class="btn btn-primary w-full max-w-[120px]">
+          Search
+        </button>
+      </section>
+
+      <!-- Loader -->
+      <div id="loading-spinner" class="text-center my-10 hidden">
+        <span class="loading loading-spinner text-indigo-500 loading-lg"></span>
+      </div>
+
+      <!-- Search Result Cards -->
+      <section class="mt-6">
+        <div
+          id="phone-container"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        ></div>
+
+        <div id="show-all-container" class="hidden text-center my-4">
+          <button onclick="handleShowAll()" class="btn btn-primary">
+            Show All
+          </button>
+        </div>
+      </section>
+
+      <!-- Modal -->
+      <dialog
+        id="show-details-modal"
+        class="modal modal-bottom sm:modal-middle"
+      >
+        <form method="dialog" class="modal-box">
+          <h3 id="show-detail-phone-name" class="font-bold text-2xl text-indigo-600"></h3>
+
+          <div id="show-detail-container" class="mt-3 space-y-1 text-gray-700 text-sm"></div>
+
+          <div class="modal-action">
+            <button class="btn btn-primary">Close</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+
+    <footer class="text-center text-gray-500 mt-4 mb-4 text-xs">
+      &copy; 2025 Hunting Phone. All rights reserved.
+    </footer>
+
+    <script src="phone.js"></script>
+  </body>
+</html>
